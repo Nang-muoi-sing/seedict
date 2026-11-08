@@ -46,10 +46,10 @@ import Badge from '@/components/common/Badge.vue';
 import SeeSymbol from '@/components/common/SeeSymbol.vue';
 import FormatText from '@/components/common/FormatText.vue';
 import CikLingEntry from './CikLingEntry.vue';
+import type { WordCikLing } from '@/modules/word/types';
 
 import { computed } from 'vue';
 import { toneCikLingMap } from '@/utils/mapping';
-import type { WordCikLing } from '@/utils/typing';
 
 const props = defineProps<{
   data: WordCikLing[];

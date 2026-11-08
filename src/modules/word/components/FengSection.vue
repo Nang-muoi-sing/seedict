@@ -49,11 +49,11 @@ import Explanations from '@/components/common/ExplanationList.vue';
 import SeeSymbol from '@/components/common/SeeSymbol.vue';
 import FormatText from '@/components/common/FormatText.vue';
 import MarkedText from '@/components/common/MarkedText.vue';
+import type { WordFeng } from '@/modules/word/types';
 
 import { ref } from 'vue';
 
 import { Phrase } from '@/utils/phonetics';
-import type { WordFeng } from '@/utils/typing';
 
 const props = defineProps<{
   data: WordFeng;

@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FengExplNode } from '../../utils/typing';
+import type { FengExplNode } from '@/modules/word/types';
 import ExplNode from './ExplNode.vue';
 
 defineProps<{
