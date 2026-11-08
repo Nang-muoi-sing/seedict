@@ -4,11 +4,11 @@
     class="mb-5 mt-2 rounded-lg bg-white px-8 py-6"
   >
     <div class="mb-2 space-y-2">
-      <WordCikLingEntry
+      <CikLingEntry
         v-for="(cikling, index) in processedEntries"
         :data="cikling"
         :key="index"
-      ></WordCikLingEntry>
+      ></CikLingEntry>
     </div>
     <div class="space-y-1 text-rosybrown-800">
       <template
@@ -42,13 +42,15 @@
 </template>
 
 <script setup lang="ts">
+import Badge from '@/components/common/Badge.vue';
+import SeeSymbol from '@/components/common/SeeSymbol.vue';
+import FormatText from '@/components/common/FormatText.vue';
+import CikLingEntry from './CikLingEntry.vue';
+
 import { computed } from 'vue';
-import { toneCikLingMap } from '../utils/mapping';
-import type { WordCikLing } from '../utils/typing';
-import Badge from './common/Badge.vue';
-import SeeSymbol from './common/SeeSymbol.vue';
-import WordCikLingEntry from './WordCikLingEntry.vue';
-import FormatText from './common/FormatText.vue';
+import { toneCikLingMap } from '@/utils/mapping';
+import type { WordCikLing } from '@/utils/typing';
+
 const props = defineProps<{
   data: WordCikLing[];
   isCommentedCikLing: boolean;

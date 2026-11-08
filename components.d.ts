@@ -99,13 +99,7 @@ declare module 'vue' {
     Subtitle: typeof import('./src/components/common/Subtitle.vue')['default']
     TextareaCard: typeof import('./src/components/TextareaCard.vue')['default']
     ToastTip: typeof import('./src/components/ToastTip.vue')['default']
-    WordCikLingCard: typeof import('./src/components/WordCikLingCard.vue')['default']
-    WordCikLingEntry: typeof import('./src/components/WordCikLingEntry.vue')['default']
-    WordFengCard: typeof import('./src/components/WordFengCard.vue')['default']
-    WordHead: typeof import('./src/components/WordHead.vue')['default']
-    WordPhoneticCard: typeof import('./src/components/WordPhoneticCard.vue')['default']
     WordsDeck: typeof import('./src/components/WordsDeck.vue')['default']
-    WordSkeleton: typeof import('./src/components/WordSkeleton.vue')['default']
     YngpingSup: typeof import('./src/components/common/YngpingSup.vue')['default']
   }
 }

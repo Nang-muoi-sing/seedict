@@ -45,13 +45,15 @@
 </template>
 
 <script setup lang="ts">
+import Explanations from '@/components/common/ExplanationList.vue';
+import SeeSymbol from '@/components/common/SeeSymbol.vue';
+import FormatText from '@/components/common/FormatText.vue';
+import MarkedText from '@/components/common/MarkedText.vue';
+
 import { ref } from 'vue';
-import { Phrase } from '../utils/phonetics';
-import type { WordFeng } from '../utils/typing';
-import Explanations from './common/ExplanationList.vue';
-import SeeSymbol from './common/SeeSymbol.vue';
-import FormatText from './common/FormatText.vue';
-import MarkedText from './common/MarkedText.vue';
+
+import { Phrase } from '@/utils/phonetics';
+import type { WordFeng } from '@/utils/typing';
 
 const props = defineProps<{
   data: WordFeng;

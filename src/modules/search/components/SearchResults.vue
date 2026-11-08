@@ -1,5 +1,5 @@
 <template>
-  <SearchSkeleton v-if="loading" />
+  <PageSkeleton v-if="loading" />
 
   <template v-else>
     <div
@@ -97,7 +97,7 @@
 <script setup lang="ts">
 import FormatText from '@/components/common/FormatText.vue';
 import RubyText from '@/components/common/RubyText.vue';
-import SearchSkeleton from './SearchSkeleton.vue';
+import PageSkeleton from './PageSkeleton.vue';
 
 import type { SearchResult } from '@/modules/search/types';
 
