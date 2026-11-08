@@ -32,9 +32,11 @@
 </template>
 
 <script setup lang="ts">
+import RubyText from '@/components/common/RubyText.vue';
+import ToastTip from '@/components/ToastTip.vue';
+
 import { ref } from 'vue';
-import RubyText from './common/RubyText.vue';
-import ToastTip from './ToastTip.vue';
+
 const props = defineProps<{
   text: string;
   yngping: string;

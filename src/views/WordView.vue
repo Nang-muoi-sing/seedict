@@ -5,9 +5,9 @@
   ></SideBar>
   <DefaultLayout>
     <!-- {{ wordResponse }} -->
-    <WordSkeleton v-if="loading"></WordSkeleton>
+    <PageSkeleton v-if="loading"></PageSkeleton>
     <template v-else>
-      <WordHead
+      <WordHeader
         :text="wordResponse.data.result.seedict.text"
         :yngping="wordResponse.data.result.seedict.pronPrimary"
         :voiceUrl="
@@ -15,7 +15,7 @@
             ? `${ossUrl}/audio/${audioResponse.data.results[0].speaker}/${audioResponse.data.results[0].md5}.mp3`
             : ''
         "
-      ></WordHead>
+      ></WordHeader>
 
       <!-- TODO: 暂时隐藏只有词性没义项的释义部分 -->
       <template
@@ -63,17 +63,17 @@
       >
         <Subtitle text="辞书释义"></Subtitle>
         <template v-if="wordResponse.data.result.fengs.length > 0">
-          <WordFengBlock
+          <FengSection
             v-for="(feng, index) in wordResponse.data.result.fengs"
             :data="feng"
             :key="index"
-          ></WordFengBlock
+          ></FengSection
         ></template>
 
-        <WordCikLingCard
+        <CikLingSection
           :data="wordResponse.data.result.ciklings"
           :isCommentedCikLing="isCommentedCikLing"
-        ></WordCikLingCard>
+        ></CikLingSection>
       </template>
 
       <template
@@ -152,9 +152,9 @@
         "
       >
         <Subtitle text="注音一览"></Subtitle>
-        <WordPhoneticCard
+        <PronunciationSection
           :data="wordResponse.data.result.seedict.phonetics"
-        ></WordPhoneticCard>
+        ></PronunciationSection>
       </template>
 
       <template
@@ -222,19 +222,22 @@
 </template>
 
 <script lang="ts" setup>
+import Badge from '@/components/common/Badge.vue';
+import Explanations from '@/components/common/ExplanationList.vue';
+import SeeSymbol from '@/components/common/SeeSymbol.vue';
+import Subtitle from '@/components/common/Subtitle.vue';
+import DefaultLayout from '@/components/layouts/DefaultLayout.vue';
+import SideBar from '@/components/SideBar.vue';
+
+import CikLingSection from '@/modules/word/components/CikLingSection.vue';
+import FengSection from '@/modules/word/components/FengSection.vue';
+import WordHeader from '@/modules/word/components/WordHeader.vue';
+import PronunciationSection from '@/modules/word/components/PronunciationSection.vue';
+import PageSkeleton from '@/modules/word/components/PageSkeleton.vue';
+
 import { computed, nextTick, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import Badge from '../components/common/Badge.vue';
-import Explanations from '../components/common/ExplanationList.vue';
-import SeeSymbol from '../components/common/SeeSymbol.vue';
-import Subtitle from '../components/common/Subtitle.vue';
-import DefaultLayout from '@/components/layouts/DefaultLayout.vue';
-import SideBar from '../components/SideBar.vue';
-import WordCikLingCard from '../components/WordCikLingCard.vue';
-import WordFengBlock from '../components/WordFengCard.vue';
-import WordHead from '../components/WordHead.vue';
-import WordPhoneticCard from '../components/WordPhoneticCard.vue';
-import WordSkeleton from '../components/WordSkeleton.vue';
+
 import { apiV1Url } from '../utils/api';
 import { Utterance } from '../utils/phonetics';
 import type { AudioResponse, WordResponse, WordSeeDict } from '../utils/typing';

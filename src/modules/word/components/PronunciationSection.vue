@@ -26,12 +26,14 @@
 </template>
 
 <script setup lang="ts">
+import Badge from '@/components/common/Badge.vue';
+import YngpingSup from '@/components/common/YngpingSup.vue';
+
 import { computed } from 'vue';
-import { toneCikLingMap } from '../utils/mapping';
-import { Utterance, phonologyToBanguace } from '../utils/phonetics';
-import type { Phonetics } from '../utils/typing';
-import Badge from './common/Badge.vue';
-import YngpingSup from './common/YngpingSup.vue';
+
+import { toneCikLingMap } from '@/utils/mapping';
+import { Utterance, phonologyToBanguace } from '@/utils/phonetics';
+import type { Phonetics } from '@/utils/typing';
 
 const props = defineProps<{
   data: Phonetics;
