@@ -51,8 +51,7 @@
 <script setup lang="ts">
 import SeeSymbol from '@/components/common/SeeSymbol.vue';
 import Badge from '@/components/common/Badge.vue';
-
-import type { WordCikLing } from '@/utils/typing';
+import type { WordCikLing } from '@/modules/word/types';
 
 const props = defineProps<{
   data: WordCikLing;

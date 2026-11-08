@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import ExplNodeList from './ExplNodeList.vue';
-import type { FengExplNode } from '../../utils/typing';
+import type { FengExplNode } from '@/modules/word/types';
 
 interface Props {
   data: FengExplNode[];

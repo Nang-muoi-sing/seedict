@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { FengExplNode } from '../../utils/typing';
+import type { FengExplNode } from '@/modules/word/types';
 import ExplNodeList from './ExplNodeList.vue';
 import ExplSentence from './ExplSentence.vue';
 import FormatText from './FormatText.vue';
