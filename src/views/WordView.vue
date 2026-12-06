@@ -50,125 +50,32 @@
       </template>
 
       <template
-        v-if="entry.seedict.prons.length > 0 || entry.seedict.commentPron"
+        v-if="
+          entryV2.seedict.pronunciations.length > 0 ||
+          entryV2.seedict.pronunciationComment
+        "
       >
         <Subtitle text="各地方音"></Subtitle>
-        <div
-          class="mb-5 mt-2 overflow-hidden rounded-lg bg-white text-rosybrown-800"
-        >
-          <table
-            v-if="entry.seedict.prons.length > 0"
-            class="w-full border-collapse"
-          >
-            <thead class="bg-rosybrown-300 text-center">
-              <tr>
-                <th class="py-1 text-white">读音</th>
-                <th class="py-1 text-white">连读</th>
-                <th class="py-1 text-white">地区</th>
-                <!-- <th class="hidden py-1 text-white md:block">来源</th> -->
-              </tr>
-            </thead>
-            <tbody class="text-center">
-              <tr v-for="(pron, index) in entry.seedict.prons" :key="index">
-                <td class="py-1.5">{{ Utterance.of(pron.pron).toIPA() }}</td>
-                <td class="flex items-center justify-center py-2 md:hidden">
-                  <Badge v-if="pron.isSandhi">连</Badge>
-                  <Badge v-else>本</Badge>
-                </td>
-                <td class="hidden items-center justify-center py-2 md:flex">
-                  <Badge v-if="pron.isSandhi">连读音</Badge>
-                  <Badge v-else>本字音</Badge>
-                </td>
-                <td class="py-1.5">
-                  {{ pron.location == '' ? '市区' : pron.location }}
-                </td>
-                <!-- <td class="hidden py-1.5 md:block">
-                  {{ sourceQuoteMap[pron.source] }}
-                </td> -->
-              </tr>
-            </tbody>
-          </table>
-          <hr
-            v-if="entry.seedict.prons.length > 0 && entry.seedict.commentPron"
-            class="border-t-2 border-rosybrown-100"
-          />
-          <div
-            class="px-8"
-            :class="{
-              'pb-4 pt-2': entry.seedict.prons.length > 0,
-              'py-6': entry.seedict.prons.length <= 0,
-            }"
-            v-if="entry.seedict.commentPron"
-          >
-            <p>
-              <SeeSymbol class="text-rosybrown-700">注釋 </SeeSymbol
-              >{{ correctText(entry.seedict.commentPron) }}
-            </p>
-          </div>
-        </div>
-      </template>
-
-      <!-- yngping 字段可能为空字符串 -->
-      <template
-        v-if="entry.seedict.phonetics && entry.seedict.phonetics.yngping"
-      >
-        <Subtitle text="注音一览"></Subtitle>
         <PronunciationSection
-          :data="entry.seedict.phonetics"
-        ></PronunciationSection>
+          :pronunciations="entryV2.seedict.pronunciations"
+          :comment="entryV2.seedict.pronunciationComment"
+        />
+      </template>
+
+      <template v-if="entryV2.seedict.phonetics">
+        <Subtitle text="注音一览"></Subtitle>
+        <PhoneticsSection :data="entryV2.seedict.phonetics" />
       </template>
 
       <template
-        v-if="entry.seedict.glyphs.length > 0 || entry.seedict.commentGlyph"
+        v-if="entryV2.seedict.graphs.length > 0 || entryV2.seedict.graphComment"
       >
         <Subtitle text="用字一览"></Subtitle>
-        <div
-          class="mb-5 mt-2 overflow-hidden rounded-lg bg-white text-rosybrown-800"
-        >
-          <table
-            v-if="entry.seedict.glyphs.length > 0"
-            class="w-full border-collapse"
-          >
-            <thead class="bg-rosybrown-300 text-center">
-              <tr>
-                <th class="py-1 text-white">用字</th>
-                <th class="py-1 text-white">类别</th>
-                <!-- <th class="py-1 text-white">来源</th> -->
-              </tr>
-            </thead>
-            <tbody class="text-center">
-              <tr v-for="(glyph, index) in entry.seedict.glyphs" :key="index">
-                <td class="py-1.5">{{ glyph.glyph }}</td>
-                <td class="flex items-center justify-center py-2">
-                  <Badge v-if="glyph.category">{{ glyph.category }}</Badge>
-                  <Badge v-else>N/A</Badge>
-                </td>
-                <!-- <td class="py-1.5">{{ glyph.source }}</td> -->
-              </tr>
-            </tbody>
-          </table>
-
-          <hr
-            v-if="entry.seedict.glyphs.length > 0 && entry.seedict.commentGlyph"
-            class="border-t-2 border-rosybrown-100"
-          />
-
-          <div
-            class="px-8"
-            :class="{
-              'pb-4 pt-2': entry.seedict.glyphs.length > 0,
-              'py-6': entry.seedict.glyphs.length <= 0,
-            }"
-            v-if="entry.seedict.commentGlyph"
-          >
-            <p>
-              <SeeSymbol class="text-rosybrown-700">注釋</SeeSymbol>
-              {{ correctText(entry.seedict.commentGlyph) }}
-            </p>
-          </div>
-        </div>
-      </template></template
-    >
+        <GraphSection
+          :graphs="entryV2.seedict.graphs"
+          :comment="entryV2.seedict.graphComment"
+        /> </template
+    ></template>
   </DefaultLayout>
 </template>
 
@@ -185,7 +92,9 @@ import SideBar from '@/components/SideBar.vue';
 import CikLingSection from '@/modules/word/components/CikLingSection.vue';
 import FengSection from '@/modules/word/components/FengSection.vue';
 import PageSkeleton from '@/modules/word/components/PageSkeleton.vue';
+import PhoneticsSection from '@/modules/word/components/PhoneticsSection.vue';
 import PronunciationSection from '@/modules/word/components/PronunciationSection.vue';
+import GraphSection from '@/modules/word/components/GraphSection.vue';
 import WordHeader from '@/modules/word/components/WordHeader.vue';
 import ExplanationList from '@/modules/word/components/ExplanationList.vue';
 import { useWordEntryV1 } from '@/modules/word/useWordEntryV1';
@@ -207,11 +116,6 @@ const { entry, loading: loadingV1, voiceUrl } = useWordEntryV1(queryWord);
 const { entry: entryV2, loading: loadingV2 } = useWordEntry(queryWord);
 
 const loading = computed(() => loadingV1.value || loadingV2.value);
-
-const isCommentedCikLing = computed(
-  () =>
-    entry.value?.ciklings.some((item) => item.comment?.trim() !== '') ?? false
-);
 
 watch(
   () => entry.value?.seedict.text,
