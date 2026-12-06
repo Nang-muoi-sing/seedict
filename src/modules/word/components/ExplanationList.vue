@@ -5,7 +5,7 @@
         :explanation="explanation"
         :index="index + 1"
         :path="path"
-        :glyph-mode="glyphMode"
+        :show-corrections="showCorrections"
       />
     </li>
   </ol>
@@ -20,11 +20,11 @@ withDefaults(
   defineProps<{
     explanations: WordExplanation[];
     path?: number[];
-    glyphMode?: 'original' | 'canonical';
+    showCorrections?: boolean;
   }>(),
   {
     path: () => [],
-    glyphMode: 'canonical',
+    showCorrections: false,
   }
 );
 </script>

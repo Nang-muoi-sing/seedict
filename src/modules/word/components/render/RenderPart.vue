@@ -5,33 +5,30 @@
 
   <RenderGlyphSpan v-else-if="part.kind === 'glyph'" :span="part" />
 
-  <template v-else-if="part.kind === 'correction'">
-    <RenderPart
-      v-for="(inline, index) in correctionParts"
-      :key="index"
-      :part="inline"
-      :glyph-mode="glyphMode"
-    />
-  </template>
+  <RenderCorrection
+    v-else-if="part.kind === 'correction'"
+    :correction="part"
+    :show-corrections="showCorrections"
+  />
 
   <RenderAnnotation
     v-else-if="part.kind === 'annotation'"
     :parts="part.parts"
     :annotation="part.annotation"
-    :glyph-mode="glyphMode"
+    :show-corrections="showCorrections"
   />
 </template>
 
 <script setup lang="ts">
 import RenderAnnotation from './RenderAnnotation.vue';
+import RenderCorrection from './RenderCorrection.vue';
+import RenderGlyphSpan from './RenderGlyphSpan.vue';
 import { computed } from 'vue';
 
 import type {
   RenderInline,
   RenderPart as RenderPartModel,
 } from '@/modules/word/types';
-
-import RenderGlyphSpan from './RenderGlyphSpan.vue';
 
 defineOptions({
   name: 'RenderPart',
@@ -40,20 +37,10 @@ defineOptions({
 const props = withDefaults(
   defineProps<{
     part: RenderPartModel;
-    glyphMode?: 'original' | 'canonical';
+    showCorrections?: boolean;
   }>(),
   {
-    glyphMode: 'canonical',
+    showCorrections: false,
   }
 );
-
-const correctionParts = computed<RenderInline[]>(() => {
-  if (props.part.kind !== 'correction') {
-    return [];
-  }
-
-  return props.glyphMode === 'original'
-    ? props.part.original
-    : props.part.corrected;
-});
 </script>

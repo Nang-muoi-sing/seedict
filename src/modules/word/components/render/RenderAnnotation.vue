@@ -5,11 +5,11 @@
         v-for="(part, index) in parts"
         :key="index"
         :part="part"
-        :glyph-mode="glyphMode"
+        :show-corrections="showCorrections"
       />
     </span>
 
-    <span class="text-right text-sm italic text-wheat-400">
+    <span class="text-right text-sm text-wheat-400">
       {{ annotation }}
     </span>
   </span>
@@ -24,10 +24,10 @@ withDefaults(
   defineProps<{
     parts: RenderPartModel[];
     annotation: string;
-    glyphMode?: 'original' | 'canonical';
+    showCorrections?: boolean;
   }>(),
   {
-    glyphMode: 'canonical',
+    showCorrections: false,
   }
 );
 </script>

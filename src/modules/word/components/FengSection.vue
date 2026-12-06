@@ -14,15 +14,15 @@
     <div class="flex w-full justify-end">
       <button
         class="mb-4 cursor-pointer rounded bg-wheat-50 px-3 py-1 text-sm transition hover:bg-wheat-100"
-        @click="toggleMode"
+        @click="showCorrections = !showCorrections"
       >
-        显示{{ glyphMode === 'original' ? '推荐用字' : '原书用字' }}
+        {{ showCorrections ? '隐藏校正痕迹' : '显示校正痕迹' }}
       </button>
     </div>
 
     <ExplanationList
       :explanations="data.explanations"
-      :glyph-mode="glyphMode"
+      :show-corrections="showCorrections"
     />
 
     <p v-if="data.comment">
@@ -59,9 +59,5 @@ defineProps<{
   data: WordFeng;
 }>();
 
-const glyphMode = ref<'original' | 'canonical'>('canonical');
-
-const toggleMode = () => {
-  glyphMode.value = glyphMode.value === 'original' ? 'canonical' : 'original';
-};
+const showCorrections = ref(false);
 </script>

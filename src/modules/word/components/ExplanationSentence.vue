@@ -1,6 +1,6 @@
 <template>
   <li class="my-1 mt-2 text-xl text-wheat-400">
-    <RenderSentence :sentence="sentence" :glyph-mode="glyphMode" />
+    <RenderSentence :sentence="sentence" :show-corrections="showCorrections" />
   </li>
 </template>
 
@@ -12,10 +12,10 @@ import RenderSentence from './render/RenderSentence.vue';
 withDefaults(
   defineProps<{
     sentence: RenderSentenceModel;
-    glyphMode?: 'original' | 'canonical';
+    showCorrections?: boolean;
   }>(),
   {
-    glyphMode: 'canonical',
+    showCorrections: false,
   }
 );
 </script>

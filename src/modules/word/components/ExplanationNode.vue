@@ -20,7 +20,7 @@
         v-for="(sentence, index) in explanation.sentences"
         :key="index"
         :sentence="sentence"
-        :glyph-mode="glyphMode"
+        :show-corrections="showCorrections"
       />
     </ul>
 
@@ -28,7 +28,7 @@
       v-if="explanation.children?.length"
       :explanations="explanation.children"
       :path="currentPath"
-      :glyph-mode="glyphMode"
+      :show-corrections="showCorrections"
     />
   </div>
 </template>
@@ -48,11 +48,11 @@ const props = withDefaults(
     explanation: WordExplanation;
     index: number;
     path?: number[];
-    glyphMode?: 'original' | 'canonical';
+    showCorrections?: boolean;
   }>(),
   {
     path: () => [],
-    glyphMode: 'canonical',
+    showCorrections: false,
   }
 );
 

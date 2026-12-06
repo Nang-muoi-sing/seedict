@@ -4,7 +4,7 @@
       v-for="(part, index) in sentence.parts"
       :key="index"
       :part="part"
-      :glyph-mode="glyphMode"
+      :show-corrections="showCorrections"
     />
   </span>
 </template>
@@ -17,10 +17,10 @@ import RenderPart from './RenderPart.vue';
 withDefaults(
   defineProps<{
     sentence: RenderSentence;
-    glyphMode?: 'original' | 'canonical';
+    showCorrections?: boolean;
   }>(),
   {
-    glyphMode: 'canonical',
+    showCorrections: false,
   }
 );
 </script>
