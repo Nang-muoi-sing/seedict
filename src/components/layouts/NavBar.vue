@@ -112,7 +112,7 @@
 
 <script setup lang="ts">
 import NavPanel from './NavPanel.vue';
-import SearchBar from '@/search/components/SearchBar.vue';
+import SearchBar from '@/modules/search/components/SearchBar.vue';
 import logoImg from '@/assets/logo.svg';
 
 import { animate } from 'animejs';
