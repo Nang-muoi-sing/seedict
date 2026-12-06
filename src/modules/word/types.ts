@@ -1,19 +1,19 @@
-interface Glyph {
+interface GlyphV1 {
   glyph: string;
   category: string;
   source: string;
 }
 
-export interface Phonetics {
+export interface PhoneticsV1 {
   yngping: string;
   phonologyInitial?: string;
   phonologyFinal?: string;
   phonologyTone?: string;
 }
 
-export interface WordSeeDict {
+export interface WordSeeDictV1 {
   text: string;
-  glyphs: Glyph[];
+  glyphs: GlyphV1[];
   commentGlyph?: string;
   pronPrimary: string;
   prons: {
@@ -23,7 +23,7 @@ export interface WordSeeDict {
     source: string;
   }[];
   commentPron?: string;
-  phonetics: Phonetics;
+  phonetics: PhoneticsV1;
   expls: {
     lexical: string;
     expl: string;
@@ -34,24 +34,24 @@ export interface WordSeeDict {
   antonym?: string;
 }
 
-export interface FengExplNode {
+export interface FengExplNodeV1 {
   expl: string;
   sent: string[];
   lexical?: string;
-  node?: FengExplNode[];
+  node?: FengExplNodeV1[];
 }
 
-export interface WordFeng {
+export interface WordFengV1 {
   text: string;
   pronLiteral: string;
   pronSandhi: string;
-  expls: FengExplNode[];
+  expls: FengExplNodeV1[];
   comment: string;
   correction: string;
   refPage: number;
 }
 
-export interface WordCikLing {
+export interface WordCikLingV1 {
   text: string;
   tone: string;
   cikFinal: string;
@@ -67,14 +67,14 @@ export interface WordCikLing {
   comment: string;
 }
 
-export interface WordResponse {
+export interface WordResponseV1 {
   status: number;
   data: {
     w: string;
     result: {
-      seedict: WordSeeDict;
-      fengs: WordFeng[];
-      ciklings: WordCikLing[];
+      seedict: WordSeeDictV1;
+      fengs: WordFengV1[];
+      ciklings: WordCikLingV1[];
     };
   };
 }

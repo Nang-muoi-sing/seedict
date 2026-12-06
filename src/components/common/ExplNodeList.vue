@@ -12,11 +12,11 @@
 </template>
 
 <script setup lang="ts">
-import type { FengExplNode } from '@/modules/word/types';
+import type { FengExplNodeV1 } from '@/modules/word/types';
 import ExplNode from './ExplNode.vue';
 
 defineProps<{
-  nodes: FengExplNode[];
+  nodes: FengExplNodeV1[];
   path: number[]; // 当前层级路径（ [1, 2] 表示 1.2）
   currentGlyph?: 'original' | 'canonical';
 }>();

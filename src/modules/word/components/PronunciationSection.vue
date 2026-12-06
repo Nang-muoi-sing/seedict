@@ -28,7 +28,7 @@
 <script setup lang="ts">
 import Badge from '@/components/common/Badge.vue';
 import YngpingSup from '@/components/common/YngpingSup.vue';
-import type { Phonetics } from '@/modules/word/types';
+import type { PhoneticsV1 } from '@/modules/word/types';
 
 import { computed } from 'vue';
 
@@ -36,7 +36,7 @@ import { toneCikLingMap } from '@/utils/mapping';
 import { Utterance, phonologyToBanguace } from '@/utils/phonetics';
 
 const props = defineProps<{
-  data: Phonetics;
+  data: PhoneticsV1;
 }>();
 
 const processedData = computed(() => {

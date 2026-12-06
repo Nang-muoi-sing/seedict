@@ -49,14 +49,14 @@ import Explanations from '@/components/common/ExplanationList.vue';
 import SeeSymbol from '@/components/common/SeeSymbol.vue';
 import FormatText from '@/components/common/FormatText.vue';
 import MarkedText from '@/components/common/MarkedText.vue';
-import type { WordFeng } from '@/modules/word/types';
+import type { WordFengV1 } from '@/modules/word/types';
 
 import { ref } from 'vue';
 
 import { Phrase } from '@/utils/phonetics';
 
 const props = defineProps<{
-  data: WordFeng;
+  data: WordFengV1;
 }>();
 
 const currentGlyph = ref<'original' | 'canonical'>('canonical');

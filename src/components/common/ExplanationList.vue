@@ -10,10 +10,10 @@
 
 <script setup lang="ts">
 import ExplNodeList from './ExplNodeList.vue';
-import type { FengExplNode } from '@/modules/word/types';
+import type { FengExplNodeV1 } from '@/modules/word/types';
 
 interface Props {
-  data: FengExplNode[];
+  data: FengExplNodeV1[];
   currentGlyph?: 'original' | 'canonical';
 }
 

@@ -9,9 +9,9 @@ import {
 } from 'vue';
 
 import { apiV1Url } from '@/utils/api';
-import type { Audio, AudioResponse, WordResponse } from './types';
+import type { Audio, AudioResponse, WordResponseV1 } from './types';
 
-type WordEntry = WordResponse['data']['result'];
+type WordEntry = WordResponseV1['data']['result'];
 
 const speakerPriority: Readonly<Record<string, number>> = {
   hy: 1,
@@ -45,7 +45,7 @@ const fetchWordEntry = async (
     throw new Error(`Failed to load word: ${response.status}`);
   }
 
-  const data = (await response.json()) as WordResponse;
+  const data = (await response.json()) as WordResponseV1;
 
   return data.data.result;
 };
@@ -67,7 +67,7 @@ const fetchAudio = async (
   return data.data.results;
 };
 
-export function useWordEntry(word: MaybeRefOrGetter<string | undefined>) {
+export function useWordEntryV1(word: MaybeRefOrGetter<string | undefined>) {
   const entry = shallowRef<WordEntry | null>(null);
   const primaryAudio = shallowRef<Audio | null>(null);
 

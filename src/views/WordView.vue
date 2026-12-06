@@ -198,7 +198,7 @@ import FengSection from '@/modules/word/components/FengSection.vue';
 import PageSkeleton from '@/modules/word/components/PageSkeleton.vue';
 import PronunciationSection from '@/modules/word/components/PronunciationSection.vue';
 import WordHeader from '@/modules/word/components/WordHeader.vue';
-import { useWordEntry } from '@/modules/word/useWordEntry';
+import { useWordEntryV1 } from '@/modules/word/useWordEntryV1';
 
 import { Utterance } from '@/utils/phonetics';
 import { correctText } from '@/utils/typography';
@@ -211,7 +211,7 @@ const queryWord = computed(() => {
   return typeof value === 'string' ? value : undefined;
 });
 
-const { entry, loading, voiceUrl } = useWordEntry(queryWord);
+const { entry, loading, voiceUrl } = useWordEntryV1(queryWord);
 
 const isCommentedCikLing = computed(
   () =>

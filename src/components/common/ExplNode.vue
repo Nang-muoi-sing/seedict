@@ -26,14 +26,14 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { FengExplNode } from '@/modules/word/types';
+import type { FengExplNodeV1 } from '@/modules/word/types';
 import ExplNodeList from './ExplNodeList.vue';
 import ExplSentence from './ExplSentence.vue';
 import FormatText from './FormatText.vue';
 import SeeSymbol from './SeeSymbol.vue';
 
 const props = defineProps<{
-  node: FengExplNode;
+  node: FengExplNodeV1;
   index: number;
   path: number[];
   currentGlyph?: 'original' | 'canonical';
