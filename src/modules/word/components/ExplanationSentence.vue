@@ -1,5 +1,5 @@
 <template>
-  <li class="my-4 mt-5 text-wheat-400">
+  <li class="my-1 mt-2 text-xl text-wheat-400">
     <RenderSentence :sentence="sentence" :glyph-mode="glyphMode" />
   </li>
 </template>

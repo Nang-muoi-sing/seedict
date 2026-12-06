@@ -1,5 +1,5 @@
 <template>
-  <span class="inline-grid align-baseline text-2xl">
+  <span class="inline-grid align-baseline">
     <span class="min-w-full text-center">
       <RenderPart
         v-for="(part, index) in parts"
@@ -9,7 +9,7 @@
       />
     </span>
 
-    <span class="mr-6 mt-1 text-right text-base text-wheat-400">
+    <span class="text-right text-sm italic text-wheat-400">
       {{ annotation }}
     </span>
   </span>

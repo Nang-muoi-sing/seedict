@@ -33,20 +33,23 @@
         </div>
       </template>
 
-      <template v-if="entry.fengs.length > 0 || entry.ciklings.length > 0">
-        <Subtitle text="辞书释义"></Subtitle>
-        <template v-if="entry.fengs.length > 0">
+      <template
+        v-if="(entryV2?.fengs.length ?? 0) > 0 || entry.ciklings.length > 0"
+      >
+        <Subtitle text="辞书释义" />
+
+        <template v-if="entryV2?.fengs.length">
           <FengSection
-            v-for="(feng, index) in entry.fengs"
+            v-for="feng in entryV2.fengs"
+            :key="feng.hanzi + feng.reference"
             :data="feng"
-            :key="index"
-          ></FengSection
-        ></template>
+          />
+        </template>
 
         <CikLingSection
           :data="entry.ciklings"
-          :isCommentedCikLing="isCommentedCikLing"
-        ></CikLingSection>
+          :is-commented-cik-ling="isCommentedCikLing"
+        />
       </template>
 
       <template
