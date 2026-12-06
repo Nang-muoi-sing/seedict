@@ -46,10 +46,7 @@
           />
         </template>
 
-        <CikLingSection
-          :data="entry.ciklings"
-          :is-commented-cik-ling="isCommentedCikLing"
-        />
+        <CikLingSection :data="entryV2.cikling" />
       </template>
 
       <template

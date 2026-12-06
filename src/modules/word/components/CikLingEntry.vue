@@ -1,59 +1,64 @@
 <template>
-  <div class="text-rosybrown-800 grid grid-cols-12 grid-rows-4 md:grid-rows-2">
+  <div class="grid grid-cols-12 grid-rows-4 text-rosybrown-800 md:grid-rows-2">
     <div
       class="col-span-2 row-span-4 content-center text-3xl font-bold sm:text-4xl md:col-span-1 md:row-span-2"
     >
-      {{ props.data.text }}
+      {{ data.text }}
     </div>
+
     <div class="col-span-10 row-span-2 text-lg md:col-span-11 md:row-span-1">
-      <p v-if="props.data.cikFinal">
+      <p>
         <SeeSymbol class="text-rosybrown-700">戚書</SeeSymbol
-        >{{ props.data.cikInitial
-        }}<span class="text-wheat-400 mr-1 text-sm">聲</span
-        >{{ props.data.cikFinal
-        }}<span class="text-wheat-400 mr-1 text-sm">韻</span>{{ props.data.tone
-        }}<span class="text-wheat-400 mr-3 text-sm">調</span
-        ><span
-          v-if="props.data.cikAnnotation"
-          class="text-wheat-400 inline-block w-full md:inline md:w-fit"
-          ><SeeSymbol class="text-rosybrown-700">注釋</SeeSymbol
-          >{{ props.data.cikAnnotation
-          }}<Badge class="ml-1" v-if="props.data.liAnnotateCik"
-            >{{ props.data.cikFinal }}
-            {{ props.data.liAnnotateCikOrder }}</Badge
-          ></span
+        >{{ data.cik.initial
+        }}<span class="mr-1 text-sm text-wheat-400">聲</span>{{ data.cik.final
+        }}<span class="mr-1 text-sm text-wheat-400">韻</span>{{ data.cik.tone
+        }}<span class="mr-3 text-sm text-wheat-400">調</span>
+
+        <span
+          v-if="data.cik.gloss"
+          class="inline-block w-full text-wheat-400 md:inline md:w-fit"
         >
+          <SeeSymbol class="text-rosybrown-700">注釋</SeeSymbol
+          >{{ data.cik.gloss }}
+        </span>
+
+        <Badge v-if="data.cik.citation" class="ml-1">
+          {{ data.cik.citation }}
+        </Badge>
       </p>
     </div>
+
     <div class="col-span-10 row-span-2 text-lg md:col-span-11 md:row-span-1">
-      <p v-if="props.data.lingFinal">
+      <p>
         <SeeSymbol class="text-rosybrown-700">林書</SeeSymbol
-        >{{ props.data.lingInitial
-        }}<span class="text-wheat-400 mr-1 text-sm">聲</span
-        >{{ props.data.lingFinal
-        }}<span class="text-wheat-400 mr-1 text-sm">韻</span>{{ props.data.tone
-        }}<span class="text-wheat-400 mr-3 text-sm">調</span>
+        >{{ data.ling.initial
+        }}<span class="mr-1 text-sm text-wheat-400">聲</span>{{ data.ling.final
+        }}<span class="mr-1 text-sm text-wheat-400">韻</span>{{ data.ling.tone
+        }}<span class="mr-3 text-sm text-wheat-400">調</span>
+
         <span
-          v-if="props.data.lingAnnotation"
-          class="text-wheat-400 inline-block w-full md:inline md:w-fit"
-          ><SeeSymbol class="text-rosybrown-700">注釋</SeeSymbol
-          >{{ props.data.lingAnnotation
-          }}<Badge class="ml-1 inline-block" v-if="props.data.liAnnotateLing"
-            >{{ props.data.lingFinal }}
-            {{ props.data.liAnnotateLingOrder }}</Badge
-          ></span
+          v-if="data.ling.gloss"
+          class="inline-block w-full text-wheat-400 md:inline md:w-fit"
         >
+          <SeeSymbol class="text-rosybrown-700">注釋</SeeSymbol
+          >{{ data.ling.gloss }}
+        </span>
+
+        <Badge v-if="data.ling.citation" class="ml-1">
+          {{ data.ling.citation }}
+        </Badge>
       </p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import SeeSymbol from '@/components/common/SeeSymbol.vue';
 import Badge from '@/components/common/Badge.vue';
-import type { WordCikLingV1 } from '@/modules/word/types';
+import SeeSymbol from '@/components/common/SeeSymbol.vue';
 
-const props = defineProps<{
-  data: WordCikLingV1;
+import type { WordCikLingEntry } from '../types';
+
+defineProps<{
+  data: WordCikLingEntry;
 }>();
 </script>
