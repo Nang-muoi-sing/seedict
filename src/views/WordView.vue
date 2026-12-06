@@ -13,33 +13,23 @@
         :voiceUrl="voiceUrl"
       ></WordHeader>
 
-      <!-- TODO: 暂时隐藏只有词性没义项的释义部分 -->
       <template
         v-if="
-          (entry.seedict.expls.length > 0 && entry.seedict.expls[0].expl) ||
-          entry.seedict.commentExpl
+          entryV2 &&
+          (entryV2.seedict.explanations.length > 0 ||
+            entryV2.seedict.explanationComment)
         "
       >
-        <Subtitle text="本站释义"></Subtitle>
+        <Subtitle text="本站释义" />
+
         <div class="mb-5 mt-2 rounded-lg bg-white px-8 py-6 text-rosybrown-800">
-          <Explanations :data="entry.seedict.expls"></Explanations>
-          <p v-if="entry.seedict.commentExpl">
-            <SeeSymbol class="text-rosybrown-700">注釋</SeeSymbol
-            >{{ correctText(entry.seedict.commentExpl) }}
+          <ExplanationList :explanations="entryV2.seedict.explanations" />
+
+          <p v-if="entryV2.seedict.explanationComment">
+            <SeeSymbol class="text-rosybrown-700"> 注釋 </SeeSymbol>
+
+            {{ entryV2.seedict.explanationComment }}
           </p>
-          <template v-if="entry.seedict.synonym || entry.seedict.antonym">
-            <hr class="my-2 border-t-2 border-rosybrown-100" />
-            <div class="space-y-1">
-              <p v-if="entry.seedict.synonym">
-                <SeeSymbol class="text-rosybrown-700">近義詞</SeeSymbol
-                >{{ entry.seedict.synonym }}
-              </p>
-              <p v-if="entry.seedict.antonym">
-                <SeeSymbol class="text-rosybrown-700">反義詞</SeeSymbol
-                >{{ entry.seedict.antonym }}
-              </p>
-            </div>
-          </template>
         </div>
       </template>
 
@@ -187,7 +177,6 @@ import { computed, nextTick, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import Badge from '@/components/common/Badge.vue';
-import Explanations from '@/components/common/ExplanationList.vue';
 import SeeSymbol from '@/components/common/SeeSymbol.vue';
 import Subtitle from '@/components/common/Subtitle.vue';
 import DefaultLayout from '@/components/layouts/DefaultLayout.vue';
@@ -198,7 +187,9 @@ import FengSection from '@/modules/word/components/FengSection.vue';
 import PageSkeleton from '@/modules/word/components/PageSkeleton.vue';
 import PronunciationSection from '@/modules/word/components/PronunciationSection.vue';
 import WordHeader from '@/modules/word/components/WordHeader.vue';
+import ExplanationList from '@/modules/word/components/ExplanationList.vue';
 import { useWordEntryV1 } from '@/modules/word/useWordEntryV1';
+import { useWordEntry } from '@/modules/word/useWordEntry';
 
 import { Utterance } from '@/utils/phonetics';
 import { correctText } from '@/utils/typography';
@@ -211,7 +202,11 @@ const queryWord = computed(() => {
   return typeof value === 'string' ? value : undefined;
 });
 
-const { entry, loading, voiceUrl } = useWordEntryV1(queryWord);
+const { entry, loading: loadingV1, voiceUrl } = useWordEntryV1(queryWord);
+
+const { entry: entryV2, loading: loadingV2 } = useWordEntry(queryWord);
+
+const loading = computed(() => loadingV1.value || loadingV2.value);
 
 const isCommentedCikLing = computed(
   () =>
