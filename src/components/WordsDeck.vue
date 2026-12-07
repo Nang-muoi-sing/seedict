@@ -28,7 +28,7 @@
           <div class="flex flex-col items-center space-y-5">
             <RouterLink
               class="block"
-              :to="{ name: 'word', query: { w: card.w } }"
+              :to="{ name: 'word', params: { wid: card.w } }"
             >
               <RubyText
                 class="text-3xl font-bold text-rosybrown-800 md:text-4xl lg:text-5xl"

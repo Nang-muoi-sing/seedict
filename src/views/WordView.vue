@@ -108,7 +108,7 @@ const route = useRoute();
 const router = useRouter();
 
 const wid = computed(() => {
-  const value = route.query.w;
+  const value = route.params.wid;
   return typeof value === 'string' ? value : undefined;
 });
 

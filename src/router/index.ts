@@ -41,8 +41,25 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/SearchYngpingView.vue'),
     meta: { searchMode: 'yngping' },
   },
+  // 旧 URL 兼容
   {
     path: '/word',
+    redirect: (to) => {
+      const wid = to.query.w;
+
+      if (typeof wid !== 'string') {
+        return '/';
+      }
+
+      return {
+        name: 'word',
+        params: { wid },
+        hash: to.hash,
+      };
+    },
+  },
+  {
+    path: '/words/:wid',
     name: 'word',
     component: () => import('../views/WordView.vue'),
   },

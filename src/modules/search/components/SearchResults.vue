@@ -19,7 +19,7 @@
       v-for="result in results"
       :key="result.w"
       class="block"
-      :to="{ name: 'word', query: { w: result.w } }"
+      :to="{ name: 'word', params: { wid: result.w } }"
     >
       <div class="my-5 bg-wheat-100 px-5 py-4">
         <div class="flex flex-wrap justify-end gap-2 text-sm text-wheat-500">

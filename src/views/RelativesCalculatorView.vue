@@ -148,7 +148,7 @@
                   <div class="flex items-baseline">
                     <RouterLink
                       v-if="item.wordId"
-                      :to="{ name: 'word', query: { w: item.wordId } }"
+                      :to="{ name: 'word', params: { wid: item.wordId } }"
                     >
                       <div
                         class="whitespace-normal break-all text-xl font-bold text-rosybrown-800"
