@@ -7,7 +7,14 @@
     <div
       class="flex flex-row items-center gap-5 whitespace-normal break-all text-4xl font-bold text-rosybrown-800 md:text-5xl"
     >
-      <RubyText :text="props.text" :yngping="props.yngping"></RubyText>
+      <span class="inline-flex items-end">
+        <RenderGlyphSpan
+          v-for="(span, index) in rubifiedHanzi"
+          :key="index"
+          :span="span"
+        />
+      </span>
+
       <div
         v-if="props.voiceUrl"
         @click.stop="handleAudioClick"
@@ -32,14 +39,15 @@
 </template>
 
 <script setup lang="ts">
-import RubyText from '@/components/common/RubyText.vue';
+import RenderGlyphSpan from './render/RenderGlyphSpan.vue';
 import ToastTip from '@/components/ToastTip.vue';
 
 import { ref } from 'vue';
+import type { RenderGlyphSpan as RenderGlyphSpanModel } from '../types';
 
 const props = defineProps<{
   text: string;
-  yngping: string;
+  rubifiedHanzi: RenderGlyphSpanModel[];
   voiceUrl?: string;
 }>();
 

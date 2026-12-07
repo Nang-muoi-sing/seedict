@@ -14,7 +14,7 @@
           v-for="graph in graphs"
           :key="`${graph.graph}:${graph.category}:${graph.formation}`"
         >
-          <td class="py-1.5 text-xl">
+          <td class="py-1.5">
             {{ graph.graph }}
           </td>
 
