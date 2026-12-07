@@ -23,18 +23,14 @@
 import RenderAnnotation from './RenderAnnotation.vue';
 import RenderCorrection from './RenderCorrection.vue';
 import RenderGlyphSpan from './RenderGlyphSpan.vue';
-import { computed } from 'vue';
 
-import type {
-  RenderInline,
-  RenderPart as RenderPartModel,
-} from '@/modules/word/types';
+import type { RenderPart as RenderPartModel } from '@/modules/word/types';
 
 defineOptions({
   name: 'RenderPart',
 });
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     part: RenderPartModel;
     showCorrections?: boolean;

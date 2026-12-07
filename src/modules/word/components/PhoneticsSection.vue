@@ -29,7 +29,7 @@
 import Badge from '@/components/common/Badge.vue';
 import type { WordPhonetics } from '@/modules/word/types';
 
-const props = defineProps<{
+defineProps<{
   data: WordPhonetics;
 }>();
 </script>
