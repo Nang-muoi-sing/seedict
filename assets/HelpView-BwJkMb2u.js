@@ -1,0 +1,1 @@
+import{_ as e}from"./DefaultLayout.vue_vue_type_script_setup_true_lang-C9fNjx6C.js";import{a as o,p as r,b as t}from"./index-DCAYWXsc.js";import"./NavBar.vue_vue_type_script_setup_true_lang-WUluQeWH.js";import"./SearchBar-Dc2ygteQ.js";const i=o({__name:"HelpView",setup(a){return(p,_)=>(t(),r(e))}});export{i as default};
